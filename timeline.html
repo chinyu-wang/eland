@@ -1,0 +1,556 @@
+<!-- Styles -->
+<style>
+#chartdiv {
+  width: 150%;
+  height: 1000px;
+}
+</style>
+
+<!-- Resources -->
+<script src="https://cdn.amcharts.com/lib/4/core.js"></script>
+<script src="https://cdn.amcharts.com/lib/4/charts.js"></script>
+<script src="https://cdn.amcharts.com/lib/4/plugins/timeline.js"></script>
+<script src="https://cdn.amcharts.com/lib/4/themes/animated.js"></script>
+
+<!-- Chart code -->
+<script>
+am4core.ready(function() {
+
+// Themes begin
+am4core.useTheme(am4themes_animated);
+// Themes end
+
+var chart = am4core.create("chartdiv", am4plugins_timeline.CurveChart);
+chart.curveContainer.padding(0, 100, 0, 120);
+chart.maskBullets = false;
+
+var colorSet = new am4core.ColorSet();
+
+chart.data = [{
+    "category": "",
+    "year": "1632",
+    "size": 1,
+    "text": "1632西班牙人進入宜蘭",
+    "desc": "西班牙人佔宜蘭沿岸，稱Santa Catarina，設噶瑪蘭(Cabaran)省區統治。\n1634年西班牙人建聖楞佐教堂傳教。"
+  }, {
+    "category": "",
+    "year": "1644",
+    "size": 1,
+    "text": "1644荷蘭人進入宜蘭",
+    "desc": "荷蘭人上尉彼得.彭恩(Pieter Boon)率軍進入蘭陽平原，\n掃平奇立板和掃笏兩社，餘44社向荷蘭表達友好。"
+  }, {
+    "category": "",
+    "year": "1701",
+    "size": 1,
+    "text": "泰雅人沿山遷移到山區生活",
+    "desc": "18世紀初至中葉，泰雅人沿山遷移到山區生活"
+  }, {
+    "category": "",
+    "year": "1722",
+    "size": 1,
+    "text": "1722漳州把總朱文炳漂至蛤仔難",
+    "desc": "清康熙61年，漳州把總朱文炳帶著士卒換防時，船在鹿耳門外遭受風襲，經南邊飄到東海岸。\n三天後飄到「蛤仔難」上岸。當地平埔族人本要殺他，幸好有一位在此地交易的何姓漢人相救。\n當晚住宿平埔番社，見族人食用生蟹、烏魚，僅稍微加些鹽巴。\n後來族人用「蟒甲」送他到金包里，行程共花了三天。"
+  }, {
+    "category": "",
+    "year": "1796",
+    "size": 1,
+    "text": "1796吳沙入蘭",
+    "desc": "嘉慶元年農曆9月16日，吳沙糾集1200多人進入蘭陽平原，\n在烏石港南邊建立頭圍，但遭遇噶瑪蘭人頑強抵抗，只好再退回三貂。"
+  }, {
+    "category": "",
+    "year": "1797",
+    "size": 1,
+    "text": "1797漢人侵墾",
+    "desc": "噶瑪蘭忽然疫情流行。吳沙施藥給生病者，並藉口來噶瑪蘭是\n為了協助抵抗海賊，獲得噶瑪蘭人接納，並分給耕地，\n雙方並立石為誓，永不侵擾。吳沙在噶瑪蘭建立基地後，\n開始往南侵墾，建二圍（今二城）。"
+  }, {
+    "category": "",
+    "year": "1798",
+    "size": 1,
+    "text": "1798吳沙病死歸葬澳底",
+    "desc": "吳化帶領拓墾湯圍、三圍（今三民）、柴圍（今白鵝村）、四圍（今四城）。 "
+  }, {
+    "category": "",
+    "year": "1802",
+    "size": 1,
+    "text": "1802「九旗首」攻下新仔羅罕社",
+    "desc": "「九旗首」1800 多人攻進噶瑪蘭舊社－新仔羅罕，建五圍（今宜蘭市），\n並分土地給民兵壯勇，建民壯圍（今壯圍）。"
+  }, {
+    "category": "",
+    "year": "1804",
+    "size": 1,
+    "text": "1804西部平埔進入五圍",
+    "desc": "台灣西部的平埔族－阿里史、岸裏、阿束、北投、大甲、吞霄社 1000 多人，\n由潘賢文帶領到五圍。"
+  }, {
+    "category": "",
+    "year": "1806",
+    "size": 1,
+    "text": "1806西部平埔開墾羅東",
+    "desc": "這些「西部流番」參與漢人間的漳、泉械鬥，\n失敗後逃至溪南羅東，成立阿里史社。"
+  }, {
+    "category": "",
+    "year": "1809",
+    "size": 1,
+    "text": "1809漳人佔羅東",
+    "desc": "漳州墾民夜攻阿里史社，潘賢文被殺，阿里史人遷至叭哩沙喃（三星鄉月眉村附近）；\n後因陳輝煌率眾開墾叭哩沙喃，只得再遷往蘇澳。 "
+  }, {
+    "category": "",
+    "year": "1810",
+    "size": 1,
+    "text": "1810清朝將噶瑪蘭納入版圖",
+    "desc": "清朝於嘉慶15年庚午四月將噶瑪蘭收入版圖。譯「蛤仔難」為「噶瑪蘭」。\n17年申八月，設民番糧捕通判治理。"
+  }, {
+    "category": "",
+    "year": "1812",
+    "size": 1,
+    "text": "1812楊廷理成立「仰山書院」",
+    "desc": "楊廷理在廳治西文昌宮左，創立書院。\n因景仰宋儒楊龜山為閩學宗師，且宜蘭也有龜山嶼，因名為「仰山書院」。"
+  }, {
+    "category": "",
+    "year": "1826",
+    "size": 1,
+    "text": "1826清廷指定烏石港為「正口」",
+    "desc": "當時重要的海防港澳為烏石港(口小，春、夏間有內地小商船)、\n加禮遠港(只本地小駁載)、蘇澳(口大，尚無大商船到港。\n左為南風澳，右為北風澳。）"
+  }, {
+    "category": "",
+    "year": "1840",
+    "size": 1,
+    "text": "1840黃纘緒中舉、噶瑪蘭人大遷移",
+    "desc": "1840黃纘緒成為宜蘭第一位舉人。\n1840左右，噶瑪蘭人被迫大批遷離宜蘭，開始移居花蓮港。"
+  }, {
+    "category": "",
+    "year": "1868",
+    "size": 1,
+    "text": "1868楊士芳中進士",
+    "desc": "殿試欽點浙江省即用知縣，加同知五品官銜，因父喪丁憂，未能赴任。"
+  }, {
+    "category": "",
+    "year": "1869",
+    "size": 1,
+    "text": "1869始建孔廟",
+    "desc": "曾有「全台最美的大成殿」之美稱，原址位於今新民路與崇聖街口停車場，\n民國41年起改建於今址。"
+  }, {
+    "category": "",
+    "year": "1873",
+    "size": 1,
+    "text": "1873馬偕傳教行醫、樺山資紀到台灣調查",
+    "desc": "馬偕抵頭城，次日到打馬煙，並經過數個城鎮和村社到達蘇澳，\n在村落間分發藥品等。\n因宮古島民台灣遭害事件，日本陸軍少佐樺山資紀到台灣調查，\n曾由烏石港進入宜蘭城，後經海路抵蘇澳，並於白匏熟番部落\n會見南澳原住民。"
+  }, {
+    "category": "",
+    "year": "1874",
+    "size": 1,
+    "text": "1874羅大春開闢蘇花古道",
+    "desc": "牡丹社事件後，沈葆楨來台推行開山撫番政策。\n福建陸路提督羅大春領兵開鑿後山北路(蘇花古道)，\n8月動工，12月完成，全長118公里。\n三年後裁撤駐軍，遂告荒廢。"
+  }, {
+    "category": "",
+    "year": "1876",
+    "size": 1,
+    "text": "1876改噶瑪蘭廳為宜蘭縣",
+    "desc": "1月16日，光緒元年農曆12月20日，奉旨准增設台北府，\n裁淡水廳分設淡水縣及新竹縣，改噶瑪蘭廳為宜蘭縣，\n均隸屬台北府。"
+  }, {
+    "category": "",
+    "year": "1885",
+    "size": 1,
+    "text": "1885巡撫劉銘傳闢淡蘭便道",
+    "desc": "巡撫劉銘傳依道光初年姚瑩《淡蘭擬闢便道議》路線，\n開闢艋舺、古亭、深坑、石碇、烏塗窟、石槽坑、\n金面山頭分水崙、礁溪街北、至噶瑪蘭二結街之便道。"
+  }, {
+    "category": "",
+    "year": "1895",
+    "size": 1,
+    "text": "1895日軍進駐宜蘭",
+    "desc": "台北廳宜蘭支廳開廳。"
+  }, {
+    "category": "",
+    "year": "1896",
+    "size": 1,
+    "text": "1896宜蘭國語傳習所開始授課",
+    "desc": "日本在宜蘭設學，展開新式教育。"
+  }, {
+    "category": "",
+    "year": "1897",
+    "size": 1,
+    "text": "1897西鄉菊次郎擔任宜蘭廳長",
+    "desc": "西鄉菊次郎為首任宜蘭廳長，任內整治宜蘭河，建設堤防，解決水患。\n後地方人士建「西鄉廳憲德政碑」紀念其治績。"
+  }, {
+    "category": "",
+    "year": "1907",
+    "size": 1,
+    "text": "1907竹中信景於蘇澳設天然碳酸水工場",
+    "desc": "日本軍人竹中信景發現蘇澳冷泉可飲，退役後攜妻兒定居蘇澳，\n利用冷泉設廠生產「彈珠汽水」，日語稱「那姆內」。"
+  }, {
+    "category": "",
+    "year": "1909",
+    "size": 1,
+    "text": "1909宜蘭公園開設",
+    "desc": "園內曾有紀念物、公會堂、神社、幼稚園、射箭場與派出所\n等設施，是宜蘭地區第一座新式公園。"
+  }, {
+    "category": "",
+    "year": "1915",
+    "size": 1,
+    "text": "1915太平山林場開始伐木事業",
+    "desc": "台灣總督府理蕃事業告一段落，北部地區原住民多已歸順，\n營林局開始進行太平山林場開發。"
+  }, {
+    "category": "",
+    "year": "1916",
+    "size": 1,
+    "text": "1916台南製糖株式會社進入宜蘭",
+    "desc": "將設於壯圍七張庄之製糖工廠遷至二結，\n並陸續興建大型新式製糖工場與蔗渣製紙工場。"
+  }, {
+    "category": "",
+    "year": "1917",
+    "size": 1,
+    "text": "1917青木糾雄發現櫻花鉤吻鮭",
+    "desc": "青木糾雄證實台灣高山溪流中確實有台灣鱒(櫻花鉤吻鮭)存在。"
+  }, {
+    "category": "",
+    "year": "1918",
+    "size": 1,
+    "text": "1918宜蘭女子公學校創立",
+    "desc": "是宜蘭地區第一所全部招收女童的公學校，民國85年始男女兼收，\n更名為宜蘭國民小學，才結束期「全國唯一女子國小」之長期地位。"
+  }, {
+    "category": "",
+    "year": "1920",
+    "size": 1,
+    "text": "1920廢宜蘭廳，設三郡",
+    "desc": "地方制度改正，廢宜蘭廳，於台北州下置宜蘭、羅東、蘇澳三郡。"
+  }, {
+    "category": "",
+    "year": "1923",
+    "size": 1,
+    "text": "1923「治警事件」、移居大南澳移民出發",
+    "desc": "12月16日，以違反《治安警察法》將「臺灣議會期成同盟會」會員99人逮捕傳訊，\n並將蔣渭水等18人起訴，史稱「治警事件」。\n另，日本政府以「耕者有其田」為條件，嚴選「身家清白、身強體健」者34戶，\n乘坐「大正丸」從蘇澳出發，到南澳進行移民開墾。"
+  }, {
+    "category": "",
+    "year": "1924",
+    "size": 1,
+    "text": "1924羅東森林鐵道完工通車、宜蘭縣鐵路全線通車",
+    "desc": "竹林至土場之運材鐵路全線通車，太平山林場木材可由火車運抵羅東。\n草嶺隧道貫通，宜蘭縣鐵路自八堵至蘇澳全線通車，\n來往北、宜更加方便。"
+  }, {
+    "category": "",
+    "year": "1926",
+    "size": 1,
+    "text": "1926宜蘭農林學校舉行開校式",
+    "desc": "台北州立宜蘭農林學校為日治時期「工業日本、農業台灣」\n政策下所設立的學校，今國立宜蘭大學之前身。"
+  }, {
+    "category": "",
+    "year": "1927",
+    "size": 1,
+    "text": "1927太平山與大里海岸入選「台灣十二勝」、蔣渭水組「台灣民眾黨」",
+    "desc": "台灣日日新報透過民眾投票方式，選出「台灣八景十二勝」，\n太平山與大里海岸入選「台灣十二勝」。\n另，蔣渭水與同志組「台灣民眾黨」，是台灣人成立的第一個政黨。\n以「確立民本政治、建設合理的經濟組織、改廢社會之缺陷」為民眾黨的三大綱要。"
+  }, {
+    "category": "",
+    "year": "1929",
+    "size": 1,
+    "text": "1929藍蔭鼎作品入選日本帝展",
+    "desc": "羅東人藍蔭鼎的作品《街頭》入選日本第十屆帝展。\n1971年，歐洲藝術評論學會以及美國藝術評論學會將他入選\n第一屆「世界十大水彩畫家」之一。"
+  }, {
+    "category": "",
+    "year": "1932",
+    "size": 1,
+    "text": "1932鈴木利一發現寬尾鳳蝶",
+    "desc": "宜蘭農林學校教師鈴木利一，在蘭陽溪畔的烏帽子山發現稀世珍蝶「寬尾鳳蝶」。"
+  }, {
+    "category": "",
+    "year": "1935",
+    "size": 1,
+    "text": "1935蘭陽大橋竣工啟用",
+    "desc": "鐵、公路共構(共用橋墩)之舊蘭陽大橋舉行開通典禮，\n溪南、溪北往來更為安全便捷。\n發現於埤亞男鞍部(今思源埡口)的華南鼬鼠(黃鼠狼)，被指定為「天然紀念物」。\n黑田長禮從山階芳磨所蒐集的台灣哺乳動物標本中，\n首次發表採集自太平山的山階氏鼩鼱與寬吻鼠耳蝠。"
+  }, {
+    "category": "",
+    "year": "1936",
+    "size": 1,
+    "text": "1936蘭陽溪治水工事竣工",
+    "desc": "共費時七年，築堤42788公尺，有效阻絕蘭陽溪水氾濫。"
+  }, {
+    "category": "",
+    "year": "1938",
+    "size": 1,
+    "text": "1938莎韻之鐘",
+    "desc": "南澳鄉泰雅族流興社少女莎韻‧哈勇，與同社女青年為送老師出征，\n遭遇暴風雨，不幸失足掉落南澳南溪殉難。台灣總督為表彰莎韻的事蹟，\n頒贈「莎韻之鐘」給流興社，做為紀念。此事件經刻意報導後，成為\n皇民化政策的宣傳樣本。"
+  }, {
+    "category": "",
+    "year": "1940",
+    "size": 1,
+    "text": "1940宜蘭街升格為宜蘭市、康灩泉「蘭陽第一筆」",
+    "desc": "宜蘭街併入鄰近區域(宜蘭郡壯圍庄的壯二、壯三、壯四、壯七、\n七張及礁溪庄二結的一部份、辛子罕、一結還有員山庄的四鬮、\n珍子滿力)，升格為宜蘭市。\n康灩泉參加日本南洲書畫協會主辦之全國書畫大展覽會，\n得到「特選金賞」獎，人稱「蘭陽第一筆」。"
+  }, {
+    "category": "",
+    "year": "1945",
+    "size": 1,
+    "text": "1945宜蘭大爆擊、第一次世界大戰結束",
+    "desc": "5月31日，年曆4月20日，10點至13點間，美軍B-24軍機\n四架編成一隊，低空轟炸宜蘭，是宜蘭人印象中最嚴重的\n空襲事件，稱「宜蘭大爆擊」。\n1945年8月15日，大日本帝國宣布向同盟國無條件投降，\n並放棄台灣等殖民地。"
+  }, {
+    "category": "",
+    "year": "1946",
+    "size": 1,
+    "text": "1946國民政府派員接收蘭陽地區",
+    "desc": ""
+  }, {
+    "category": "",
+    "year": "1950",
+    "size": 1,
+    "text": "1950恢復設置宜蘭縣、郭雨新任省參議員",
+    "desc": "政府公布台灣省各縣市行政區域調整方案，全省劃分16縣5省轄市，\n劃蘭陽地區為宜蘭縣。\n郭雨新經中國青年黨遴選遞補為省參議員，開啟了宜蘭人在\n省參議會的政治舞台。"
+  }, {
+    "category": "",
+    "year": "1952",
+    "size": 1,
+    "text": "1952羅東聖母醫院成立",
+    "desc": "天主教靈醫會來台灣，選擇醫療資源匱乏的羅東開設「聖母醫院」，\n常免費施療貧民，人稱「阿督仔病院」。"
+  }, {
+    "category": "",
+    "year": "1955",
+    "size": 1,
+    "text": "1955大陳島義胞安置、中橫宜蘭支線通車",
+    "desc": "大陳島居民自大陸撤退來台，宜蘭縣興建頭城忠孝新村、礁溪成功新村、\n壯圍仁愛新村、蘇澳岳明新村，供其居住安置。\n橫貫公路宜蘭支線正式通車。橫貫公路森林開發處在宜蘭成立。"
+  }, {
+    "category": "",
+    "year": "1961",
+    "size": 1,
+    "text": "1961波密拉颱風",
+    "desc": "強烈颱風波密拉9月12日登陸宜蘭蘇澳，電力受損嚴重，至10月5日始恢復\n全部供電；蘇澳國小、馬賽國小校舍損害嚴重；重創岳明新村，屋頂被\n掀翻；蘇澳教會獻堂遭吹毀坍方。全縣死亡計85人，重傷238人，\n失蹤58人，房屋全倒5296戶，半倒6379戶，收容災民54,132人，\n共損失約4億。"
+  }, {
+    "category": "",
+    "year": "1962",
+    "size": 1,
+    "text": "1962歐珀颱風",
+    "desc": "強烈颱風歐珀8月5日深夜從壯圍登陸，橫掃縣境，造成嚴重災害。\n全縣死亡計83人，重傷121人，房屋全倒5,541戶，半倒10,617戶，\n無家可歸者有29,006人。"
+  }, {
+    "category": "",
+    "year": "1975",
+    "size": 1,
+    "text": "1975蘇澳港動工",
+    "desc": "列入「十大建設」之蘇澳港建港工程正式動工。\n除了建造碼頭、防波提及疏濬航道外，並闢建蘭陽隧道等聯外道路。"
+  }, {
+    "category": "",
+    "year": "1979",
+    "size": 1,
+    "text": "1979北部濱海公路正式通車",
+    "desc": "為當時北宜間的重要公路孔道。"
+  }, {
+    "category": "",
+    "year": "1980",
+    "size": 1,
+    "text": "1980北迴鐵路完工",
+    "desc": "列入「十大建設」之北迴鐵路完工，帶動台灣東西部交流與互動。"
+  }, {
+    "category": "",
+    "year": "1982",
+    "size": 1,
+    "text": "1982冬山河整治工程完成",
+    "desc": "五結防潮閘門擴建工程完工，冬山河整治工程完成。"
+  }, {
+    "category": "",
+    "year": "1984",
+    "size": 1,
+    "text": "1984縣務會議通過以台灣欒樹為縣樹，蘭花為縣花",
+    "desc": ""
+  }, {
+    "category": "",
+    "year": "1989",
+    "size": 1,
+    "text": "1989陳五福獲吳三連醫學獎",
+    "desc": "陳五福醫師創辦「慕光盲人習藝所」，免費教育視障者習得一技之長，\n被尊稱為「台灣史懷哲」、「噶瑪蘭的燭光」，並於1989年獲得吳三連醫學獎，\n代表領獎人致謝辭。"
+  }, {
+    "category": "",
+    "year": "1990",
+    "size": 1,
+    "text": "1990福山植物園正式成立",
+    "desc": "福山植物園正式成立，是台灣珍貴的亞熱帶雨林，有「雨霧森林」的美稱。"
+  }, {
+    "category": "",
+    "year": "1991",
+    "size": 1,
+    "text": "1991六輕計畫退出宜蘭、搶孤復辦、噶瑪蘭人返鄉",
+    "desc": "台塑公開宣佈放棄宜蘭六輕廠計畫，後轉往雲林麥寮設廠。\n停辦43年的搶孤活動，恢復舉辦。並且改善元搶奪的方式，\n成為競賽性質的民俗活動。\n紀念「開蘭195」，花蓮噶瑪蘭人返鄉尋根，\n在流流社大葉山欖樹下以歌舞表達對祖先的追憶。"
+  }, {
+    "category": "",
+    "year": "1994",
+    "size": 1,
+    "text": "1994冬山河親水公園落成啟用",
+    "desc": "親水公園充分利用冬山河水域的特性，是一個親近水、擁有綠的開放空間。"
+  }, {
+    "category": "",
+    "year": "1996",
+    "size": 1,
+    "text": "1996舉辦首次國際名校划船邀請賽、宜蘭國際童玩藝術節誕生",
+    "desc": "宜蘭國際童玩藝術節開辦，吸引全台的目光，是獲「國際民俗藝術節協會」認證的藝術節活動。"
+  }, {
+    "category": "",
+    "year": "1997",
+    "size": 1,
+    "text": "1997千人移廟",
+    "desc": "二結王公廟因空間不敷使用，籌建新廟。為留下共有的歷史記憶與情感，\n將舊廟建築平移保存，舉辦「千人移廟」活動。"
+  }, {
+    "category": "",
+    "year": "1998",
+    "size": 1,
+    "text": "1998黃春明獲國家文藝獎",
+    "desc": "作家黃春明獲第二屆國家文化藝術基金會文藝獎，\n小說《鑼》翌年入選「臺灣文學經典三十」小說類。"
+  }, {
+    "category": "",
+    "year": "2002",
+    "size": 1,
+    "text": "2002馬告檜木國家公園公告",
+    "desc": "政府公告馬告檜木國家公園範圍，但因支持與反對意見相持，至今未成立管理處。"
+  }, {
+    "category": "",
+    "year": "2005",
+    "size": 1,
+    "text": "2005《九彎十八拐》雙月刊文學雜誌創刊",
+    "desc": ""
+  }, {
+    "category": "",
+    "year": "2006",
+    "size": 1,
+    "text": "2006蔣渭水高速公路通車",
+    "desc": "大幅縮短北宜間的旅運時間，影響宜蘭交通、產業、地貌甚鉅。"
+  }, {
+    "category": "",
+    "year": "2009",
+    "size": 1,
+    "text": "2009李榮春文學館開館",
+    "desc": "李榮春文學館於歷史建築頭城國小校長宿舍開館。\n李榮春創作40年，作品累計近300萬字，生前靠修腳踏車維生；\n往生後，家人才在衣櫥裡找到大量文稿，整理出版問世，驚艷文壇。"
+  }, {
+    "category": "",
+    "year": "2010",
+    "size": 1,
+    "text": "2010蘭陽博物館正式開館",
+    "desc": "test"
+  }
+];
+
+chart.dateFormatter.inputDateFormat = "yyyy";
+
+chart.fontSize = 12;
+chart.tooltipContainer.fontSize = 18;
+
+var categoryAxis = chart.yAxes.push(new am4charts.CategoryAxis());
+categoryAxis.dataFields.category = "category";
+categoryAxis.renderer.grid.template.disabled = true;
+
+var dateAxis = chart.xAxes.push(new am4charts.DateAxis());
+dateAxis.renderer.points = [{ x: -400, y: 0 }, { x: 0, y: 50 }, { x: 400, y: 0 }]
+dateAxis.renderer.polyspline.tensionX = 0.8;
+dateAxis.renderer.grid.template.disabled = true;
+dateAxis.renderer.line.strokeDasharray = "1,4";
+dateAxis.baseInterval = {period:"day", count:1}; // otherwise initial animation will be not smooth
+
+dateAxis.renderer.labels.template.disabled = true;
+
+var series = chart.series.push(new am4plugins_timeline.CurveLineSeries());
+series.strokeOpacity = 0;
+series.dataFields.dateX = "year";
+series.dataFields.categoryY = "category";
+series.dataFields.value = "size";
+series.dataFields.desc = "desc";
+series.baseAxis = categoryAxis;
+
+var interfaceColors = new am4core.InterfaceColorSet();
+
+series.tooltip.pointerOrientation = "down";
+
+var distance = 80;
+var angle = 70;
+
+var bullet = series.bullets.push(new am4charts.Bullet());
+
+var line = bullet.createChild(am4core.Line);
+line.adapter.add("stroke", function(fill, target) {
+  if (target.dataItem) {
+    return chart.colors.getIndex(target.dataItem.index)
+  }
+});
+
+line.x1 = 0;
+line.y1 = 0;
+line.y2 = 0;
+line.x2 = distance - 10;
+line.strokeDasharray = "1,3";
+
+var circle = bullet.createChild(am4core.Circle);
+circle.radius = 30;
+circle.fillOpacity = 1;
+circle.strokeOpacity = 0;
+
+var circleHoverState = circle.states.create("hover");
+circleHoverState.properties.scale = 1.5;
+
+series.heatRules.push({ target: circle, min: 20, max: 20, property: "radius" });
+circle.adapter.add("fill", function(fill, target) {
+  if (target.dataItem) {
+    return chart.colors.getIndex(target.dataItem.index)
+  }
+});
+circle.tooltipText = "{text}\n{desc}";
+circle.adapter.add("tooltipY", function(tooltipY, target){
+  return -target.pixelRadius - 4;
+});
+
+var yearLabel = bullet.createChild(am4core.Label);
+yearLabel.text = "{year}";
+yearLabel.strokeOpacity = 0;
+yearLabel.fill = am4core.color("#fff");
+yearLabel.horizontalCenter = "middle";
+yearLabel.verticalCenter = "middle";
+yearLabel.interactionsEnabled = false;
+
+var label = bullet.createChild(am4core.Label);
+label.propertyFields.text = "text";
+label.strokeOpacity = 0;
+label.horizontalCenter = "right";
+label.verticalCenter = "middle";
+
+label.adapter.add("opacity", function(opacity, target) {
+  if(target.dataItem){
+    var index = target.dataItem.index;
+    var line = target.parent.children.getIndex(0);
+
+    if (index % 2 == 0) {
+      target.y = -distance * am4core.math.sin(-angle);
+      target.x = -distance * am4core.math.cos(-angle);
+      line.rotation = -angle - 180;
+      target.rotation = -angle;
+    }
+    else {
+      target.y = -distance * am4core.math.sin(angle);
+      target.x = -distance * am4core.math.cos(angle);
+      line.rotation = angle - 180;
+      target.rotation = angle;
+    }
+  }
+  return 1;
+});
+
+var outerCircle = bullet.createChild(am4core.Circle);
+outerCircle.radius = 30;
+outerCircle.fillOpacity = 0;
+outerCircle.strokeOpacity = 0;
+outerCircle.strokeDasharray = "1,3";
+
+var hoverState = outerCircle.states.create("hover");
+hoverState.properties.strokeOpacity = 0.8;
+hoverState.properties.scale = 1.5;
+
+outerCircle.events.on("over", function(event){
+  var circle = event.target.parent.children.getIndex(1);
+  circle.isHover = true;
+  event.target.stroke = circle.fill;
+  event.target.radius = circle.pixelRadius;
+  event.target.animate({property: "rotation", from: 0, to: 360}, 4000, am4core.ease.sinInOut);
+});
+
+outerCircle.events.on("out", function(event){
+  var circle = event.target.parent.children.getIndex(1);
+  circle.isHover = false;
+});
+
+chart.scrollbarX = new am4core.Scrollbar();
+chart.scrollbarX.opacity = 0.5;
+chart.scrollbarX.width = am4core.percent(50);
+chart.scrollbarX.align = "center";
+
+}); // end am4core.ready()
+</script>
+
+<!-- HTML -->
+<div id="chartdiv"></div>
